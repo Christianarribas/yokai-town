@@ -87,7 +87,7 @@ body {
   aspect-ratio: 3 / 2;            /* en pantallas anchas el pueblo es panorámico */
   border-radius: 12px;
   overflow: hidden;               /* nada se sale del mapa */
-  background: url("dibujos/cesped-otono.png") center / cover; /* césped dibujado (sección 13) */
+  background: url("dibujos/cesped-otono.webp") center / cover; /* césped dibujado (sección 13) */
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
   container-type: inline-size;    /* para medir los dibujos en % del mapa (cqw) */
 }
@@ -101,7 +101,7 @@ body {
   right: 0;
   bottom: 0;
   height: 15%;
-  background: url("dibujos/mar-muelle.png") 0 0 / 100% 100% no-repeat;
+  background: url("dibujos/mar-muelle.webp") 0 0 / 100% 100% no-repeat;
   pointer-events: none;           /* no estorba a los toques */
   z-index: 0;
 }
@@ -119,14 +119,14 @@ body {
 /* Caminos de tierra */
 .camino {
   position: absolute;
-  background: url("dibujos/camino-tierra.png") center / 90px repeat; /* tierra dibujada */
+  background: url("dibujos/camino-tierra.webp") center / 90px repeat; /* tierra dibujada */
   border-radius: 6px;
 }
 
 /* La plaza empedrada con su fuente dibujada */
 #plaza {
   position: absolute;
-  background: url("dibujos/plaza-empedrada.png") center / cover;
+  background: url("dibujos/plaza-empedrada.webp") center / cover;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -711,10 +711,10 @@ body.de-noche {
    en invierno. Los caminos y las casas no cambian. */
 /* El césped dibujado cambia con la estación real (sección 16 de app.js):
    verde vivo en primavera, tostado en verano, ocre en otoño y nevado en invierno. */
-#mapa[data-estacion="primavera"] { background: url("dibujos/cesped-primavera.png") center / cover; }
-#mapa[data-estacion="verano"]    { background: url("dibujos/cesped-verano.png") center / cover; }
-#mapa[data-estacion="otono"]     { background: url("dibujos/cesped-otono.png") center / cover; }
-#mapa[data-estacion="invierno"]  { background: url("dibujos/cesped-invierno.png") center / cover; }
+#mapa[data-estacion="primavera"] { background: url("dibujos/cesped-primavera.webp") center / cover; }
+#mapa[data-estacion="verano"]    { background: url("dibujos/cesped-verano.webp") center / cover; }
+#mapa[data-estacion="otono"]     { background: url("dibujos/cesped-otono.webp") center / cover; }
+#mapa[data-estacion="invierno"]  { background: url("dibujos/cesped-invierno.webp") center / cover; }
 
 /* La capa de las hojas del otoño (no intercepta toques). */
 #capa-estacion {
@@ -804,3 +804,6 @@ body.de-noche {
 @media (prefers-reduced-motion: reduce) {
   .confeti { animation: none; top: var(--altura-quieta); }
 }
+
+/* Foco visible al navegar con teclado (accesibilidad) */
+:focus-visible { outline: 3px solid #ffb347; outline-offset: 2px; }

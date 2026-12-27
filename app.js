@@ -123,16 +123,16 @@ const HORA_DORMIR = 23;
 // Los 5 vecinos-agentes: cada uno cuida un tema de la vida del alcalde.
 // "tarea" es el texto que se ve mientras trabajan.
 const agentes = [
-  { nombre: "Oni",     emoji: "👹", dibujo: "personita-oni.png",     rol: "Agente de Ejercicio",     tema: "ejercicio",     edificio: "Gimnasio",    color: "#c0392b", tarea: "Vigilando tu ejercicio",      burbujaTarea: "🏃", tarea2: "Levantando pesas", burbujaTarea2: "🏋️" },
-  { nombre: "Kitsune", emoji: "🦊", dibujo: "personita-kitsune.png", rol: "Agente de Gastos",        tema: "gastos",        edificio: "Banco",       color: "#e07b39", tarea: "Vigilando tus gastos",        burbujaTarea: "💰", tarea2: "Contando monedas", burbujaTarea2: "🪙" },
-  { nombre: "Yuki",    emoji: "🐱", dibujo: "personita-yuki.png",    rol: "Agente de Recordatorios", tema: "recordatorios", edificio: "Mensajería",  color: "#3e7d3e", tarea: "Vigilando tus recordatorios", burbujaTarea: "⏰", tarea2: "Repartiendo cartas", burbujaTarea2: "✉️" },
-  { nombre: "Tengu",   emoji: "👺", dibujo: "personita-tengu.png",   rol: "Agente de Trabajo",       tema: "trabajo",       edificio: "Empleo",      color: "#7d3e7d", tarea: "Buscando ofertas de camarero", burbujaTarea: "💼", tarea2: "Revisando ofertas de camarero", burbujaTarea2: "📋" },
-  { nombre: "Kappa",   emoji: "🐢", dibujo: "personita-kappa.png",   rol: "Agente de Comidas",       tema: "comidas",       edificio: "Restaurante", color: "#3d6a8f", tarea: "Vigilando tus comidas",       burbujaTarea: "🍽️", tarea2: "Cocinando tus menús", burbujaTarea2: "🍳" },
+  { nombre: "Oni",     emoji: "👹", dibujo: "personita-oni.webp",     rol: "Agente de Ejercicio",     tema: "ejercicio",     edificio: "Gimnasio",    color: "#c0392b", tarea: "Vigilando tu ejercicio",      burbujaTarea: "🏃", tarea2: "Levantando pesas", burbujaTarea2: "🏋️" },
+  { nombre: "Kitsune", emoji: "🦊", dibujo: "personita-kitsune.webp", rol: "Agente de Gastos",        tema: "gastos",        edificio: "Banco",       color: "#e07b39", tarea: "Vigilando tus gastos",        burbujaTarea: "💰", tarea2: "Contando monedas", burbujaTarea2: "🪙" },
+  { nombre: "Yuki",    emoji: "🐱", dibujo: "personita-yuki.webp",    rol: "Agente de Recordatorios", tema: "recordatorios", edificio: "Mensajería",  color: "#3e7d3e", tarea: "Vigilando tus recordatorios", burbujaTarea: "⏰", tarea2: "Repartiendo cartas", burbujaTarea2: "✉️" },
+  { nombre: "Tengu",   emoji: "👺", dibujo: "personita-tengu.webp",   rol: "Agente de Trabajo",       tema: "trabajo",       edificio: "Empleo",      color: "#7d3e7d", tarea: "Buscando ofertas de camarero", burbujaTarea: "💼", tarea2: "Revisando ofertas de camarero", burbujaTarea2: "📋" },
+  { nombre: "Kappa",   emoji: "🐢", dibujo: "personita-kappa.webp",   rol: "Agente de Comidas",       tema: "comidas",       edificio: "Restaurante", color: "#3d6a8f", tarea: "Vigilando tus comidas",       burbujaTarea: "🍽️", tarea2: "Cocinando tus menús", burbujaTarea2: "🍳" },
 ];
 
 // Los dos personajes fijos: el alcalde y su segundo al mando.
 const alcalde = { nombre: "Christian", emoji: "👑", rol: "Alcalde de Yokai Town", color: "#b8860b" };
-const segundo = { nombre: "Tanuki",    emoji: "🍃", dibujo: "personita-tanuki.png", rol: "Segundo al mando",      color: "#2e8b57" };
+const segundo = { nombre: "Tanuki",    emoji: "🍃", dibujo: "personita-tanuki.webp", rol: "Segundo al mando",      color: "#2e8b57" };
 
 // Árboles y plantas de decoración: emoji + posición en el mapa.
 const decoracion = [
@@ -157,13 +157,13 @@ function colocar(elemento, x, y) {
 
 // Cada edificio tiene su dibujo recortado (carpeta dibujos/).
 const dibujosCasas = {
-  "Ayuntamiento": "casa-ayuntamiento.png",
-  "Gimnasio":     "casa-gimnasio.png",
-  "Banco":        "casa-banco.png",
-  "Mensajería":   "casa-mensajeria.png",
-  "Empleo":       "casa-empleo.png",
-  "Restaurante":  "casa-restaurante.png",
-  "Izakaya":      "casa-izakaya.png",
+  "Ayuntamiento": "casa-ayuntamiento.webp",
+  "Gimnasio":     "casa-gimnasio.webp",
+  "Banco":        "casa-banco.webp",
+  "Mensajería":   "casa-mensajeria.webp",
+  "Empleo":       "casa-empleo.webp",
+  "Restaurante":  "casa-restaurante.webp",
+  "Izakaya":      "casa-izakaya.webp",
 };
 
 // Crea una casa: cartel con el nombre y el dibujo del edificio.
@@ -203,7 +203,7 @@ function crearCaminos() {
 function crearPlaza() {
   const elemento = document.createElement("div");
   elemento.id = "plaza";
-  elemento.innerHTML = '<img class="dibujo-fuente" src="dibujos/casa-fuente.png" alt="Fuente de la plaza">';
+  elemento.innerHTML = '<img class="dibujo-fuente" src="dibujos/casa-fuente.webp" alt="Fuente de la plaza">';
   elemento.style.left   = ((plaza.x - plaza.radio) * 100) + "%";
   elemento.style.top    = ((plaza.y - plaza.radio) * 100) + "%";
   elemento.style.width  = (plaza.radio * 2 * 100) + "%";
@@ -213,14 +213,14 @@ function crearPlaza() {
 
 // Cada emoji de decoración tiene su dibujo recortado (carpeta dibujos/).
 const dibujosDeco = {
-  "🌲": "deco-pino.png", "🌳": "deco-arbol.png", "🍁": "deco-arce.png",
-  "🌷": "deco-tulipanes.png", "🌼": "deco-margaritas.png", "🍄": "deco-setas.png",
-  "🍂": "deco-hojas-otono.png", "🌻": "deco-girasoles.png", "⛄": "deco-muneco-nieve.png",
-  "❄️": "deco-arbol-invierno.png", "❄": "deco-arbol-invierno.png",
-  "💐": "deco-ramo.png", "🌰": "deco-castanas.png", "🛷": "deco-trineo.png",
+  "🌲": "deco-pino.webp", "🌳": "deco-arbol.webp", "🍁": "deco-arce.webp",
+  "🌷": "deco-tulipanes.webp", "🌼": "deco-margaritas.webp", "🍄": "deco-setas.webp",
+  "🍂": "deco-hojas-otono.webp", "🌻": "deco-girasoles.webp", "⛄": "deco-muneco-nieve.webp",
+  "❄️": "deco-arbol-invierno.webp", "❄": "deco-arbol-invierno.webp",
+  "💐": "deco-ramo.webp", "🌰": "deco-castanas.webp", "🛷": "deco-trineo.webp",
 };
 // Los árboles van más grandes que las flores y los extras.
-const decoGrandes = new Set(["deco-pino.png", "deco-arbol.png", "deco-arce.png", "deco-arbol-invierno.png"]);
+const decoGrandes = new Set(["deco-pino.webp", "deco-arbol.webp", "deco-arce.webp", "deco-arbol-invierno.webp"]);
 
 // Rellena un div .deco con el dibujo del emoji (o el emoji si no hay dibujo).
 function rellenarDeco(elemento, emoji) {
@@ -1384,12 +1384,12 @@ const intervaloCharlas = setInterval(pasoDeCharla, 1000);
 // Los puestos: qué venden y en qué punto de la plaza están (en un anillo
 // alrededor de la fuente, igual que la plaza pero un poco más abierto).
 const puestos = [
-  { dibujo: "puesto-fruteria.png",    nombre: "la frutería" },
-  { dibujo: "puesto-panaderia.png",   nombre: "la panadería" },
-  { dibujo: "puesto-queseria.png",    nombre: "la quesería" },
-  { dibujo: "puesto-pescaderia.png",  nombre: "la pescadería" },
-  { dibujo: "puesto-floristeria.png", nombre: "la floristería" },
-  { dibujo: "puesto-miel.png",        nombre: "la miel" },
+  { dibujo: "puesto-fruteria.webp",    nombre: "la frutería" },
+  { dibujo: "puesto-panaderia.webp",   nombre: "la panadería" },
+  { dibujo: "puesto-queseria.webp",    nombre: "la quesería" },
+  { dibujo: "puesto-pescaderia.webp",  nombre: "la pescadería" },
+  { dibujo: "puesto-floristeria.webp", nombre: "la floristería" },
+  { dibujo: "puesto-miel.webp",        nombre: "la miel" },
 ];
 for (const [indice, puesto] of puestos.entries()) {
   const angulo = (indice / puestos.length) * 2 * Math.PI - Math.PI / 2;
@@ -1566,7 +1566,7 @@ function crearFestival() {
     for (const sitio of sakuras) {
       const cerezo = document.createElement("div");
       cerezo.className = "sakura";
-      cerezo.innerHTML = '<img src="dibujos/cerezo-hanami.png" alt="Cerezo en flor">';
+      cerezo.innerHTML = '<img src="dibujos/cerezo-hanami.webp" alt="Cerezo en flor">';
       colocar(cerezo, sitio.x, sitio.y);
       mapa.appendChild(cerezo);
     }
@@ -1587,7 +1587,7 @@ function crearFestival() {
     for (const sitio of mascarasSetsubun) {
       const mascara = document.createElement("div");
       mascara.className = "mascara-setsubun";
-      mascara.innerHTML = '<img src="dibujos/mascara-setsubun.png" alt="Máscara de oni">';
+      mascara.innerHTML = '<img src="dibujos/mascara-setsubun.webp" alt="Máscara de oni">';
       mascara.title = "Máscara de oni: espanta la mala suerte";
       colocar(mascara, sitio.x, sitio.y);
       mapa.appendChild(mascara);

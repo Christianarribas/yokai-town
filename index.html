@@ -5,6 +5,13 @@
   <!-- viewport: imprescindible para que se vea bien en el móvil -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yokai Town</title>
+  <meta name="description" content="Un pueblo yokai donde viven mis agentes personales: rutinas según la hora real, clima real de Bizkaia, buzón de avisos, misiones, mercadillo y festivales.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yokai Town">
+  <meta property="og:description" content="Un pueblo donde viven mis agentes personales, con la hora y el clima reales.">
+  <meta property="og:url" content="https://christianarribas.github.io/yokai-town/">
+  <meta property="og:image" content="https://christianarribas.github.io/yokai-town/dibujos/casa-ayuntamiento.webp">
+  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,9 +23,9 @@
     <h1>🏮 Yokai Town</h1>
     <div id="zona-reloj">
       <!-- El botón ⏩ hace correr el reloj para ver el día entero -->
-      <button id="boton-avance" title="Ver el día entero rápido">⏩</button>
+      <button id="boton-avance" aria-label="Ver el día entero rápido" title="Ver el día entero rápido">⏩</button>
       <!-- El buzón 📬: aquí se guardan los avisos que Tanuki entrega al alcalde -->
-      <button id="boton-buzon" title="Abrir el buzón de avisos">📬<span id="contador-buzon" class="oculta">0</span></button>
+      <button id="boton-buzon" aria-label="Abrir el buzón de avisos" title="Abrir el buzón de avisos">📬<span id="contador-buzon" class="oculta">0</span></button>
       <div id="reloj">
         <span id="icono-tiempo">☀️</span>
         <span id="hora">--:--</span>
@@ -36,7 +43,7 @@
       <small id="clima-detalle">Santurtzi / Portugalete · Tiempo real, no simulado</small></div>
     <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo ↗</a>
   </section>
-  <main id="mapa">
+  <main id="mapa" aria-label="Mapa del pueblo Yokai Town">
     <!-- El mar del borde sur: arena arriba y el muelle de madera a la derecha.
          Va debajo de todo (z-index 0) y no intercepta los toques. -->
     <div id="mar" aria-hidden="true"></div>
@@ -50,15 +57,15 @@
        3. CARTELITO DE AVISOS
        Sale cuando Tanuki recoge o entrega un aviso
        ============================================ -->
-  <div id="aviso" class="oculta"></div>
+  <div id="aviso" class="oculta" role="status" aria-live="polite"></div>
 
   <!-- ============================================
        4. FICHA DEL PERSONAJE
        Se muestra al tocar un personaje
        ============================================ -->
   <aside id="ficha" class="oculta">
-    <button id="cerrar-ficha" aria-label="Cerrar">✖</button>
-    <div id="ficha-emoji">🍃</div>
+    <button id="cerrar-ficha" aria-label="Cerrar ficha del vecino">✖</button>
+    <div id="ficha-emoji" aria-hidden="true">🍃</div>
     <h2 id="ficha-nombre">Nombre</h2>
     <p id="ficha-oficio">Papel</p>
     <p id="ficha-estado">Qué está haciendo</p>
@@ -71,7 +78,7 @@
   <section id="buzon" class="oculta">
     <div id="buzon-cabecera">
       <h2>📬 Buzón del alcalde</h2>
-      <button id="cerrar-buzon" aria-label="Cerrar">✖</button>
+      <button id="cerrar-buzon" aria-label="Cerrar buzón de avisos">✖</button>
     </div>
     <p id="buzon-vacio">Todavía no hay avisos. Cuando Tanuki te traiga uno, aparecerá aquí.</p>
     <ul id="buzon-lista"></ul>
